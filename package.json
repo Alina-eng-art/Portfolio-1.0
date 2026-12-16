@@ -1,0 +1,1 @@
+{"name":"portfolio","private":true,"scripts":{"dev":"next dev","build":"next build"},"dependencies":{"gsap":"^3.12.5","next":"^15.5.31","react":"^19.3.1","react-dom":"^19.3.1","three":"^0.128.0"},"devDependencies":{"@types/node":"^22.20.8","@types/react":"^19.3.4","@types/react-dom":"^19.3.0","@types/three":"^0.128.0","typescript":"^5.9.3"}}

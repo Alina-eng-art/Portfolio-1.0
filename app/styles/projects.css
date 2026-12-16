@@ -1,0 +1,15 @@
+/* Картки проєктів: «вікно браузера», теги технологій, кнопки */
+.pcard{padding-top:26px}
+.cover{margin:0 0 18px;border:1px solid var(--line);background:rgba(7,9,19,.7);overflow:hidden}
+.cover-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);font:400 .68rem/1 var(--fm);color:var(--dim);letter-spacing:.04em}
+.cover-bar i{width:7px;height:7px;border-radius:50%;background:var(--line);flex:none}
+.cover-bar i:first-child{background:var(--hot)}
+.cover-bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover-body{position:relative;height:132px;display:grid;place-items:center;background-image:linear-gradient(rgba(53,208,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(53,208,255,.14) 1px,transparent 1px);background-size:22px 22px}
+.cover-body b{font:800 2.6rem/1 var(--fd);letter-spacing:-.03em;color:var(--text);text-shadow:0 0 24px rgba(53,208,255,.55)}
+.cover-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcard .chips li{font-size:.74rem;padding:7px 9px}
+.pcard .meta{margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.actions .btn{flex:1 1 140px;padding:13px 12px;letter-spacing:.1em;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:400 .74rem/1.4 var(--fm);color:var(--dim)}

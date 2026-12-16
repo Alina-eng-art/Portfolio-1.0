@@ -1,0 +1,17 @@
+/* Міні-термінал «Навігатор» */
+.term{height:176px;overflow:auto;margin:0 0 12px;padding:12px;background:rgba(7,9,19,.7);border:1px solid var(--line);font:400 .82rem/1.55 var(--fm)}
+.term p{margin:0 0 8px}
+.term p.me{color:var(--grid)}
+.term p.me::before{content:"> ";color:var(--hot)}
+.term p.bot::before{content:attr(data-who) ": ";color:var(--dim)}
+.qf{display:flex;gap:8px}
+.qf input{flex:1;min-width:0;font:400 .85rem/1 var(--fm);color:var(--text);background:rgba(7,9,19,.7);border:1px solid var(--line);padding:12px}
+.qf input::placeholder{color:var(--dim)}
+.qf button{font:500 .75rem/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;padding:0 16px;min-height:44px;background:var(--hot);border:0;color:var(--ink);cursor:pointer}
+.qchips{margin-top:12px}
+.qchips button{cursor:pointer;transition:background .2s}
+.qchips button:hover{background:rgba(53,208,255,.22)}
+.qchips+.dim{margin:14px 0 0}
+@media (max-width:760px){.qf{flex-direction:column}.qf input{min-height:44px}}
+.qchips li{padding:0;border:0;background:none}
+.qchips button{border:1px solid var(--line);background:rgba(53,208,255,.06)}

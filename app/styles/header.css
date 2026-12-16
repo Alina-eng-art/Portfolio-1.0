@@ -1,0 +1,53 @@
+/* Верхня панель: логотип, меню, мова, FX, бургер, індикатор прокрутки */
+.hud{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--hud-h);padding:12px clamp(16px,3vw,40px);font:500 .72rem/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(rgba(7,9,19,.9),rgba(7,9,19,0))}
+.logo{text-decoration:none;font-weight:500;color:var(--text);white-space:nowrap}
+.logo span{color:var(--hot);margin:0 .2em}
+
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{text-decoration:none;color:var(--dim);padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--grid);border-color:var(--grid)}
+
+.tools{display:flex;align-items:center;gap:12px}
+.read{display:flex;align-items:center;gap:8px;color:var(--dim);white-space:nowrap}
+.read b{font-weight:500;color:var(--grid);font-variant-numeric:tabular-nums}
+.read i{font-style:normal;color:var(--hot);margin-left:6px}
+
+.fx,.lang button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--text);background:transparent;border:1px solid var(--line);padding:8px 10px;cursor:pointer;transition:background .2s,color .2s}
+.fx:hover,.lang button:hover{border-color:var(--grid)}
+.fx[aria-pressed="false"]{color:var(--dim);border-style:dashed}
+.menu-fx{display:none}
+
+/* перемикач мови UA / EN */
+.lang{display:flex}
+.lang button+button{border-left:0}
+.lang button[aria-pressed="true"]{background:var(--grid);border-color:var(--grid);color:var(--ink)}
+
+/* бургер: три смужки перетворюються на хрестик */
+.burger{display:none;position:relative;width:42px;height:38px;padding:0;border:1px solid var(--line);background:rgba(7,9,19,.55);cursor:pointer}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--text);transition:top .25s,transform .25s,opacity .2s}
+.burger span:nth-child(1){top:12px}
+.burger span:nth-child(2){top:18px}
+.burger span:nth-child(3){top:24px}
+.menu-open .burger span:nth-child(1){top:18px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){top:18px;transform:rotate(-45deg)}
+
+.rail{position:fixed;right:clamp(8px,1.4vw,20px);top:90px;bottom:60px;width:2px;background:rgba(53,208,255,.15);z-index:5}
+.rail b{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--hot);transform-origin:top;transform:scaleY(0)}
+
+/* підписи над 3D-об'єктами */
+#tags .tag{position:fixed;left:0;top:0;z-index:2;font:500 .68rem/1 var(--fm);letter-spacing:.14em;color:var(--grid);padding:5px 8px;border:1px solid var(--line);background:rgba(7,9,19,.6);white-space:nowrap;opacity:0;pointer-events:none;will-change:transform}
+
+@media (max-width:1100px){.read i{display:none}}
+
+/* мобільна версія: меню ховається у бургер */
+@media (max-width:900px){
+  .hud{background:rgba(7,9,19,.92);border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .read,.desk-fx,.rail{display:none}
+  .menu-fx{display:block;margin-top:16px;align-self:flex-start}
+  .nav{position:fixed;top:var(--hud-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px clamp(16px,3vw,40px) 20px;background:rgba(7,9,19,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+  .menu-open .nav{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+  .nav a{padding:17px 0;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--text)}
+}
+@media (max-width:760px){#tags{display:none}}
